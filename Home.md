@@ -1,5 +1,12 @@
 # Agents in City Middleware
 
+## Components;
+
+* `eishub` is an external dependency that provides the generic Percept type, no changes were made to it.
+
+
+
+
 ## Classes provided by server
 
 The game server provides several "data" classes that are used to support the communication protocol. These classes are in [massim.protocol.scenario.city.data.*](https://github.com/ssardina-agts/agtcity-server/tree/master/protocol/src/main/java/massim/protocol/scenario/city/data). The following is taken from [this discussion](https://github.com/ssardina-agts/agtcity-sarl-mw/issues/6#issuecomment-596394772):
