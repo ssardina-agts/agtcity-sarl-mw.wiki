@@ -2,19 +2,17 @@
 
 ## Overview
 
-As per issue #9:
+As per issue [#9](https://github.com/ssardina-agts/agtcity-sarl-mw/issues/9):
 
 It might help to think about three layers of assistance the middleware could provide.
 
-Layer #1: Raw percept data, as given to us by eis every single step. If the server sent it as XML that step, we pass that on in basic Percept form
+* **Layer #1**: Raw percept data, as given to us by [EIS](https://github.com/eishub/eis) every single step. If the server sent it as XML that step, we pass that on in basic `Percept` form
 
-Layer #2: Aggregated data, percept data processed into data structures, and updated with a new belief set every step, based on the percept data in Layer #1. I see this as being most descriptive of the aggregator
+* **Layer #2**: Aggregated data, percept data processed into data structures, and updated with a new belief set every step, based on the percept data in Layer #1. I see this as being most descriptive of the aggregator
 
-Layer #3: Aggregated data sent as specific city scenario oriented events emitted for SARL agents to react to. I see this being most useful for dynamic data, like resource nodes, wells positions, opponent positions...
+* **Layer #3**: Aggregated data sent as specific city scenario oriented events emitted for SARL agents to react to. I see this being most useful for dynamic data, like resource nodes, wells positions, opponent positions.
+    * This last layer seems like a lot of work, and is one of the reasons why we chose to just do it all in Prolog for JAS, the middleware already dumped everything we needed straight into the kb, no need for all this extra sarl event handling infrastructure specific to the city scenario :) The only big venture into SARL events and communications was the contract system, where cooperation was required. Having events emitted for percepts received just didn't make any sense, it's already in the knowledge base.
 
-This last layer seems like a lot of work, and is one of the reasons why we chose to just do it all in prolog for jas, the middleware already dumped everything we needed straight into the kb, no need for all this extra sarl event handling infrastructure specific to the city scenario :) The only big venture into SARL events and communications was the contract system, where cooperation was required. Having events emitted for percepts received just didn't make any sense, it's already in the knowledge base.
-
-Hopefully this gives some clarity on my stance.
 
 
 
