@@ -14,6 +14,16 @@ It might help to think about three layers of assistance the middleware could pro
     * This last layer seems like a lot of work, and is one of the reasons why we chose to just do it all in Prolog for JAS, the middleware already dumped everything we needed straight into the kb, no need for all this extra sarl event handling infrastructure specific to the city scenario :) The only big venture into SARL events and communications was the contract system, where cooperation was required. Having events emitted for percepts received just didn't make any sense, it's already in the knowledge base.
 
 
+## Connection Entities
+
+From the client perspective, we have the following entities:
+
+1) The actual SARL agent.
+2) The **entity** connections, as listed in the registration configuration file. For example, "connectionA1" or "entityA1". Each entity connection has a username and password to register into game server. Each entity connection corresponds to a real entity in the game, like a truck or a drone.
+3) The EI agent, which is a middle-man between the SARL agent and the game server. It provides a high-level perspective of the server. Each EI agent could be registered to manage (control and sense) many entities. However, we create 1 EI agent per connection entity, in a one-to-one relation. The EI agent is the one used to sense and control each entity. We named the EI agent the same as the entity that it manages.
+4) Finally, each entity has a username/agent name in the server. This username or agent name is used to authenticate in the server. It is also the name received in each percept as agent name. For example, "agentA1".
+
+The MW refers to each entity by its name, as listed in the registration file `eismassimconfig.json`. It is totally transparent for the SARL developer that we are actually using an intermediate EI agent that is linked to the real entity.
 
 
 ## Components;
