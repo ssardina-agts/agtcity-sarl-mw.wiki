@@ -36,12 +36,12 @@ A SARL agent will have one instance of an EI, with several EI agents, each contr
 
 The MW provides a light tracking of the current state of the simulation as it has been observed from the entities being controlled via their percepts.
 
-To do so, the MW re-uses several classes in [massim.protocol.scenario.city.data.*](https://github.com/ssardina-agts/agtcity-server/tree/master/protocol/src/main/java/massim/protocol/scenario/city/data) that are used to support the communication protocol by the server and client. (Note the classes in the `protocol` module are much lighter than those on the `server` package, and the data represented in `protocol` is identical to that given to the agents as `Percepts`, without having server related methods, such as  `purchaseItem()` in shop.
+To do so, the MW re-uses several classes in [massim.protocol.scenario.city.data.*](https://github.com/ssardina-agts/agtcity-server/tree/master/protocol/src/main/java/massim/protocol/scenario/city/data) that are used to support the communication protocol by the server and client. (We also considered re-using similar classes used for management of the game state in the `server` package [massim.scenario.city.data.*](https://github.com/ssardina-agts/agtcity-server/tree/master/server/src/main/java/massim/scenario/city/data), but the classes in the `protocol` module are much lighter than those on the `server` package, and the data represented in `protocol` is identical to that given to the agents as `Percepts`, without having server related methods, such as  `purchaseItem()` in shop.
 
 On the game server side, these classes are all integrated into a 
 [massim.protocol.scenario.city.percept.CityStepPercept](https://github.com/ssardina-agts/agtcity-server/blob/master/protocol/src/main/java/massim/protocol/scenario/city/percept/CityStepPercept.java) as a "snapshop" game `RequestAction` percept step to be transmitted to the client as an XML message. 
 
-In turn, the server takes such XML message and reconstructs the `CityStepPercept` which is then further translated into a [`EIS.iilang.Percept`](https://github.com/eishub/eis/blob/master/eis/src/main/java/eis/iilang/Percept.java) by [EISMASSim framework], which provides a further abstraction of a "percept". So, summarizing:
+In turn, the client takes such XML message and reconstructs the `CityStepPercept` which is then further translated into a [`EIS.iilang.Percept`](https://github.com/eishub/eis/blob/master/eis/src/main/java/eis/iilang/Percept.java) by the [EISMASSim framework](https://github.com/ssardina-agts/agtcity-server/blob/master/eismassim/src/main/java/massim/eismassim/entities/CityEntity.java#L33), which provides a further abstraction of a "percept". So, summarizing:
 
 * **Server:** `CityStepPercept` -> `XM`.
 * **Client:** `XML` -> `CityStepPercept` -> `EIS.iilang.Percept`
@@ -78,4 +78,4 @@ Secondly, it is evident that there is some information in these entity classes f
 2. produces the relevant entity data object (the object we are re-creating with the aggregator);
 3. reduces the city entity object to a EIS IIL compliant 'Percept' object via `requestActionToIIL()`;
 4. the city entity data object is then thrown away (??).
-
+5. the middleware is provided with the simplified 'Percept' collection. no less, no more.
