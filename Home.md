@@ -18,13 +18,14 @@ It might help to think about three layers of assistance the middleware could pro
 
 From the client perspective, we have the following entities:
 
-1) The actual SARL agent.
+1) The actual **SARL agent**.
 2) The **entity** connections, as listed in the registration configuration file. For example, "connectionA1" or "entityA1". Each entity connection has a username and password to register into game server. Each entity connection corresponds to a real entity in the game, like a truck or a drone.
-3) The EI agent, which is a middle-man between the SARL agent and the game server. It provides a high-level perspective of the server. Each EI agent could be registered to manage (control and sense) many entities. However, we create 1 EI agent per connection entity, in a one-to-one relation. The EI agent is the one used to sense and control each entity. We named the EI agent the same as the entity that it manages.
-4) Finally, each entity has a username/agent name in the server. This username or agent name is used to authenticate in the server. It is also the name received in each percept as agent name. For example, "agentA1".
+3) The **EI agent**, which is a middle-man between the SARL agent and the game server. It provides a high-level perspective of the server. Each EI agent could be registered to manage (control and sense) many entities. However, we create 1 EI agent per connection entity, in a one-to-one relation. The EI agent is the one used to sense and control each entity. We named the EI agent the same as the entity that it manages.
+4) Finally, each entity has a **username/agent name** in the server. This username or agent name is used to authenticate in the server. It is also the name received in each percept as agent name. For example, "agentA1".
 
 The MW refers to each entity by its name, as listed in the registration file `eismassimconfig.json`. It is totally transparent for the SARL developer that we are actually using an intermediate EI agent that is linked to the real entity.
 
+A SARL agent will have one instance of an EI, with several EI agents, each controlling an entity with its same name. That is, EI agent "connectionA1" controls entity  "connectionA1" which has username "agentA1"
 
 ## Components;
 
