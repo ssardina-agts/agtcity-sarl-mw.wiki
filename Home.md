@@ -32,6 +32,14 @@ A SARL agent will have one instance of an EI, with several EI agents, each contr
 * `eishub` is an external dependency that provides the generic Percept type, no changes were made to it.
 
 
+## Sensing capabilities 
+
+* A percept intended for a particular entity being controlled (registered to the EI) contains much more than just it's position. It contains what items it has, the result of its last action, whether or not it is currently at a facility etc... 
+* What an agent perceives about other agents (including those in its own team) is much less information, simply: `entity(name, team, lat, lon, role)`. Also that percept apperas only if the sening entity is close and in the vissibility area of the entity, so it won't appear in every cycle.
+* Wells and resourceNodes are facilities that are perceived only when visible. Additionally wells, like entities can be moved, via construction, destruction and construction at other locations.
+* Jobs also disappear once they have been completed or have expired (jobs have a step after which they expire).
+
+
 ## Game State Tracking
 
 The MW provides a light tracking of the current state of the simulation as it has been observed from the entities being controlled via their percepts.
