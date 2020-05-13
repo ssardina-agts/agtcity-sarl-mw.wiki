@@ -87,3 +87,13 @@ Secondly, it is evident that there is some information in these entity classes f
 3. reduces the city entity object to a EIS IIL compliant 'Percept' object via `requestActionToIIL()`;
 4. the city entity data object is then thrown away (??).
 5. the middleware is provided with the simplified 'Percept' collection. no less, no more.
+
+
+
+## Tips & Gotchas
+
+### Access EISHUB source code
+
+When developing MW and SARL controllers, it will be convenient to be able to navigate the source code of EISHUB. Download the [source JAR file](https://github.com/eishub/mvn-repo/blob/master/eishub/eis/0.6.0/eis-0.6.0-sources.jar) and attach it in the IDE.
+
+
