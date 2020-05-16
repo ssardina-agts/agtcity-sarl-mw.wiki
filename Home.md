@@ -89,6 +89,14 @@ Secondly, it is evident that there is some information in these entity classes f
 5. the middleware is provided with the simplified 'Percept' collection. no less, no more.
 
 
+### Entities
+
+Entities are sensed in two ways:
+
+1) The entity that senses receives a full snapshop of itself via various different single percepts, like `load(..)`, `speed(..)`, etc..
+2) Other entities, team and opponent, that are within the visibility are sensed via the single percept `entity(name, team, lat, lon, role)`. So only a few information are seen. Interestingly every entity receives such percept of itself too!
+
+
 
 ## Tips & Gotchas
 
