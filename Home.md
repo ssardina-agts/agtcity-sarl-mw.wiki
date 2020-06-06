@@ -97,7 +97,7 @@ Entities are sensed in two ways:
 2) Other entities, team and opponent, that are within the visibility are sensed via the single percept `entity(name, team, lat, lon, role)`. So only a few information are seen. Interestingly every entity receives such percept of itself too!
 
 
-## Connection Entities
+## Vision-based Information
 
 Entity agents perceive some things around them _within a specified vision radius_. Vision is determined by an entity's role:
 
