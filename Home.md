@@ -97,6 +97,14 @@ Entities are sensed in two ways:
 2) Other entities, team and opponent, that are within the visibility are sensed via the single percept `entity(name, team, lat, lon, role)`. So only a few information are seen. Interestingly every entity receives such percept of itself too!
 
 
+## Connection Entities
+
+Entity agents perceive some things around them _within a specified vision radius_. Vision is determined by an entity's role:
+
+* Entities from the other team. (Entities from the same team are perceived regardless of vision)
+* Wells. (Wells can be moved, via construction, destruction and construction at other locations).
+* Resource nodes
+* Jobs also disappear once they have been completed or have expired (jobs have a step after which they expire).
 
 ## Tips & Gotchas
 
