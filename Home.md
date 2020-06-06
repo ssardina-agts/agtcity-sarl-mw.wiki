@@ -40,6 +40,21 @@ A SARL agent will have one instance of an EI, with several EI agents, each contr
 * Jobs also disappear once they have been completed or have expired (jobs have a step after which they expire).
 
 
+## Active vs Passive sensing
+
+There are two ways SARL agents/framework can be designed to sense the game server:
+
+* **ACTIVE SENSING**: The sensing cycle is explicitly programmed in the SARL agent with an continous `on` behavior. The behavior senses and emits an event after every sensing that the agent can react to.
+
+* **PASSIVE SENSING**: The sensing is performed by a specific **space** and corresponding events are emited in that space that the SARL agents have access to (are attached to).
+
+The current MW implements **active sensing**.
+
+
+
+**Note:** it would not be adequate to have the sensing cycle done at in the skill, as actions in the skills are meant to be atomic and "terminating". The caller to a skill action would block until the action is finished.
+
+
 ## Game State Tracking
 
 The MW provides a light tracking of the current state of the simulation as it has been observed from the entities being controlled via their percepts.
